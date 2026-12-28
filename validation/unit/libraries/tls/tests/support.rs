@@ -344,7 +344,9 @@ impl ServerSetup {
             chain: &["leaf-p256"],
             key: TestKey::p256(),
             suites: Vec::new(),
-            groups: Vec::new(),
+            // What clients send their first key share for. rustls' servers rank
+            // secp384r1 above it, and would ask for another each time.
+            groups: alloc::vec![Group::X25519],
             versions: rustls::ALL_VERSIONS,
             alpn: Vec::new(),
             tls13_tickets: 2,

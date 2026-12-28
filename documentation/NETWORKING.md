@@ -420,7 +420,7 @@ libcurl, with OpenSSL of their own ([curl on Veda](CURL.md)).
   generator and are zeroed after use. `Cargo.lock` lists *ring* because of
   a weak optional feature of rustls-webpki; it is never built.
 * **Certificates** are verified by rustls-webpki against the Mozilla root
-  program (webpki-roots, 121 roots compiled in), at the system clock's time
+  program (webpki-roots, 112 roots compiled in), at the system clock's time
   (the firmware's clock, advanced by the kernel). A clock that reads
   earlier than 2025 is treated as unset: the handshake fails saying so,
   rather than with misleading expiry errors.

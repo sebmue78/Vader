@@ -201,8 +201,8 @@ blake2 = { version = "0.11.0", default-features = false, features = ["zeroize"] 
 # TLS (HTTPS, secure WebSockets): rustls, with a CryptoProvider built on the
 # RustCrypto crates (implementation/libraries/tls). Same RustCrypto
 # generation as above.
-rustls = { version = "0.23.45", default-features = false, features = ["tls12", "custom-provider"] }
-webpki-roots = { version = "1.0.9", default-features = false }
+rustls = { version = "0.23.49", default-features = false, features = ["tls12", "custom-provider"] }
+webpki-roots = { version = "1.0.12", default-features = false }
 aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "zeroize"] }
 chacha20poly1305 = { version = "0.11", default-features = false, features = ["zeroize"] }
 x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }
@@ -219,14 +219,14 @@ rav1e = { version = "0.8.1", default-features = false }
 # (implementation/libraries/packages), which it signs the same every time.
 ed25519-dalek = { version = "3", default-features = false }
 p384 = { version = "0.14", default-features = false, features = ["ecdsa", "ecdh"] }
-crypto-bigint = { version = "0.7.5", default-features = false, features = ["alloc"] }
+crypto-bigint = { version = "0.7.12", default-features = false, features = ["alloc"] }
 # JSON (the voice agent's protocols, applications' agent actions, saved
 # settings): serde's data model, with derived types for Veda's own
 # messages, and serde_json without std. Its objects are ordered maps
 # (BTreeMap): no input makes parsing slow, and what is written comes out
 # the same every time.
 serde = { version = "1.0.229", default-features = false, features = ["alloc", "derive"] }
-serde_json = { version = "1.0.151", default-features = false, features = ["alloc"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["alloc"] }
 # The Linux ABI that the POSIX layer gives musl (implementation/libraries/
 # posix): constants and system call numbers as Linux's own headers define
 # them, generated for each architecture.
