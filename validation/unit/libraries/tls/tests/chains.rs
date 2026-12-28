@@ -186,3 +186,15 @@ fn expiry_is_reported_with_dates() {
         TlsError::BadCertificate(String::from("it expired on 2026-11-08 (the system clock reads 2026-12-02)"))
     );
 }
+
+/// Anyone can sign as intermediates of this root's: their private keys
+/// became known in October 2026 (RUSTSEC-2026-0381), and Mozilla's root
+/// program distrusts it.
+#[test]
+fn no_root_whose_intermediates_keys_are_known() {
+    let distrusted = b"emSign ECC Root CA - G3";
+    let trusts = webpki_roots::TLS_SERVER_ROOTS
+        .iter()
+        .any(|root| root.subject.as_ref().windows(distrusted.len()).any(|part| part == distrusted));
+    assert!(!trusts, "the built-in roots have emSign ECC Root CA - G3");
+}
